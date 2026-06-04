@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, Muslima Nahar Tira</title>
+  <meta name="description" content="A soft pastel birthday surprise site." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ========== SECTION: LOADING OVERLAY ========== -->
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <div style="margin-top:12px;color:#fff;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,0.4)">Preparing something sweet...</div>
+  </div>
+
+  <!-- ========== SECTION: PARTICLE CANVAS ========== -->
+  <canvas id="particles"></canvas>
+  <canvas id="top-left-pic" width="90" height="120" aria-label="Top left image canvas" style="position:fixed;top:10px;left:10px;pointer-events:none;z-index:0;background:transparent;border-radius:18px;"></canvas>
+
+  <!-- ========== SECTION: WELCOME OVERLAY ========== -->
+  <div class="welcome-overlay" id="welcome">
+    <div class="welcome-card" role="dialog" aria-modal="true">
+      <div class="welcome-left" id="welcome-first">
+        <pre><div class="typing welcome-text" id="welcomeText">Hey <span id="guestPlaceholder">Muslima Nahar Tira</span>, this is something that you might love :)
+        </div></pre>
+      </div>
+      <div class="welcome-right">
+        <div class="welcome-subtitle">Made for you</div>
+        <img src="710595053_981421264863283_2164647162593412141_n.jpg" alt="Sweet birthday photo" style="width:140px;height:140px;border-radius:16px;object-fit:cover;box-shadow:0 10px 30px rgba(185,120,220,0.14)">
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION: MAIN APP CONTAINER ========== -->
+  <div class="app">
+    
+    <!-- ========== SUBSECTION: HEADER ========== -->
+    <header>
+      <div class="logo" color:#C657F2;><div class="mark"></div><div><div class="site-title">A Little Surprise for you,Tira</div><div style="font-size:12px;color:palevioletred;text-shadow:0 2px 6px rgba(0,0,0,0.3)">I think you will love this...</div></div></div>
+      <button id="navToggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <div class="music">
+          <button id="playPause" aria-label="Play background music" aria-pressed="false">Play Song ♫</button>
+          <span class="track-label"></span>
+          <button id="changeSong" aria-label="Choose a different song" class="change-song">Choose Song</button>
+          <div class="song-picker" id="songPicker" aria-hidden="true">
+            <button class="song-option" id="one" data-src="the song 1.mp3">cupid</button>
+            <button class="song-option" id="two" data-src="the song 2.mp3">Srotshini</button>
+          </div>
+        </div>
+        <button id="surpriseBtn" aria-haspopup="dialog" class="surprise-open">Click for one last surprise</button>
+      </nav>
+    </header>
+      <audio id="birthdaySong" src="thebk.mp3" loop preload="auto" autoplay playsinline muted></audio>
+
+    <!-- ========== SUBSECTION: HERO / BIRTHDAY SECTION ========== -->
+    <section class="hero">
+      <div class="title glow" id="titel-birthday">Happy Birthday,Tira🎂</div>
+      <div id="birthdayb" style="max-width:760px;text-align:center;color:aquamarine;text-shadow:0 2px 8px rgba(0,0,0,0.3)">valo asish ig.Vulai to gisili amk🙃,jaihok abr mone koria dilam j amio tr motoi beche asi, tr motoi prithibir kono ak kone more jaini[so treat dite vulish na jeno]</div>
+    </section>
+
+    <!-- ========== SUBSECTION: MEMORY GALLERY ========== -->
+    <section>
+      <h2 style="margin-top:28px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.3)">Memory Gallery</h2>
+      <div class="gallery" id="gallery">
+        <div class="card"><img src="https://picsum.photos/seed/1/800/600" alt="memory1"><div class="caption">That day we laughed so hard</div></div>
+        <div class="card"><img src="https://picsum.photos/seed/2/800/600" alt="memory2"><div class="caption">Adventure vibes</div></div>
+        <div class="card"><img src="https://picsum.photos/seed/3/800/600" alt="memory3"><div class="caption">Quiet coffee mornings</div></div>
+        <div class="card"><img src="https://picsum.photos/seed/4/800/600" alt="memory4"><div class="caption">Late-night talks</div></div>
+      </div>
+    </section>
+
+    <!-- ========== SUBSECTION: PERSONAL LETTER ========== -->
+    <section>
+      <h2 style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.3)">A Letter</h2>
+      <div class="letter" id="letter">
+        <p>Dear Tira,</P><P></P> happy birthday. Ajker din ta tor motoi soft, bright, ar special hok. Tui jekhanei thakish, ami chai tor mukhe ekta genuine smile thakuk.</p>
+        <p>Tor sathe kotha bola, tor choto choto drama, ar tor random hashi mone porlei din ta ektu better lage. Stay happy, stay loved, ar nijer moto kore shine korte thak.</p>
+        <p>- From someone who remembered you today</p>
+      </div>
+    </section>
+
+    <!-- ========== SUBSECTION: FOOTER ========== -->
+    <footer>
+      <pre id="last">Made with care
+         {r vabish na kono website theke customise kore ami tore pathasi😄}     </pre>
+         <pre id="last2">&reg;Sifat Al Islam</pre>
+    </footer> 
+
+  </div>
+
+  <!-- ========== SECTION: SURPRISE MODAL ========== -->
+  <div class="surprise" id="surprise">
+    <div class="surprise-card">
+      <div class="final-msg" id="finalMsg">Surprise! You are loved more than words can say. 🌸</div>
+      <div style="margin-top:18px"><button id="closeSurprise" onclick="closeSurpriseModal()" style="padding:10px 14px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#111;">Close</button></div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION: LIGHTBOX / GALLERY PREVIEW ========== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div style="text-align:center">
+      <img id="lightboxImg" src="" alt="Preview">
+      <div class="meta" id="lightboxMeta"></div>
+      <div style="margin-top:12px"><button id="closeLightbox" style="padding:8px 12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));">Close</button></div>
+    </div>
+  </div>
+
+  <!-- ========== SECTION: SCRIPT IMPORTS ========== -->
+  <script src="script.js"></script>
+
+</body>
+</html>

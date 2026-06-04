@@ -1,0 +1,676 @@
+/* ========== SECTION: ROOT & COLOR PALETTE ========== */
+:root {
+  --pink: #ffd6e8;
+  --lav: #e6e0ff;
+  --mid: #0b1630;
+  --mint: #e8fff7;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-2: rgba(255, 255, 255, 0.12);
+  --accent: #ff8fb1;
+  --accent-2: #b99bff;
+  --soft-shadow: 0 8px 30px rgba(11, 22, 48, 0.25);
+  --radius: 16px;
+  scroll-behavior: smooth;
+}
+
+/* Box sizing and touch optimizations */
+*, *::before, *::after { box-sizing: border-box; }
+img, picture, video { max-width: 100%; height: auto; display: block; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* MOBILE-ONLY MODE: force mobile layout on all screen sizes */
+/* This makes the site always render using the mobile styles */
+.app {
+  max-width: 420px !important;
+  margin: 0 auto !important;
+  padding: 14px !important;
+}
+
+/* Always use stacked header + hamburger */
+.nav-toggle { display: inline-flex !important; }
+.nav-menu { display: none !important; width: 100% !important; flex-direction: column !important; gap: 10px !important; }
+.nav-menu.show { display: flex !important; }
+header { flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
+
+/* Tighter hero and typography for mobile-only view */
+.hero { padding: 28px 12px !important; margin-top: 6vh !important; }
+.hero .title { font-size: clamp(22px, 9vw, 34px) !important; }
+.typing, .welcome-text { font-size: 1rem !important; }
+
+/* Constrain large overlays and decorative canvases */
+#particles { display: none !important; }
+
+/* Gallery and cards compact layout */
+.gallery { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; gap: 10px !important; }
+.card img { aspect-ratio: 3/2 !important; }
+
+/* Make modals and welcome cards narrow and centered */
+.welcome-card, .surprise-card { width: 94% !important; padding: 16px !important; }
+
+/* Ensure no horizontal overflow anywhere */
+html, body { overflow-x: hidden !important; }
+
+
+/* ========== 2. BASE & BODY STYLES ========== */
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:
+    radial-gradient(900px 520px at 12% 8%, rgba(255, 214, 232, 0.32), transparent 58%),
+    linear-gradient(180deg, rgba(11, 22, 48, 0.58) 0%, rgba(55, 19, 54, 0.34) 48%, rgba(255, 214, 232, 0.45) 100%),
+    url("https://images.unsplash.com/photo-1774460261319-cdd3b2363143?auto=format&fit=crop&fm=jpg&q=80&w=2400") center / cover fixed;
+  color: #0b1630;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ========== 3. LOADING OVERLAY ========== */
+.loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  background: linear-gradient(180deg, rgba(11, 22, 48, 0.6), rgba(11, 22, 48, 0.85));
+  backdrop-filter: blur(6px);
+  color: var(--pink);
+  flex-direction: column;
+}
+
+.welcome-text {
+  color: #ffd6e8;
+  font-family: cursive;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-shadow: 0 2px 12px rgba(255, 214, 233, 0.4);
+}
+
+.welcome-subtitle {
+  font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  color: #ffb8d4;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.spinner {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 30px rgba(255, 140, 177, 0.25) inset;
+  display: grid;
+  place-items: center;
+}
+
+.spinner:before {
+  content: "";
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.06);
+  border-top-color: var(--accent);
+  animation: spin 1.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== 4. APP CONTAINER & HEADER ========== */
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px;
+  position: relative;
+  z-index: 2;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.nav-menu.show { display: flex; }
+
+.change-song {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255,255,255,0.14);
+  color: #6E9984 !important;
+  cursor: pointer;
+}
+
+/* Surprise button (prominent CTA) */
+.surprise-open {
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #111;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(185,120,220,0.14);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+  min-height: 44px;
+}
+.surprise-open:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(185,120,220,0.18); }
+.surprise-open:active { transform: translateY(-1px); }
+.surprise-open:focus { outline: 3px solid rgba(185,120,220,0.18); outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .surprise-open { width: 100%; display: inline-block; text-align: center; }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo .mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 18px rgba(185, 120, 220, 0.18), 0 0 30px rgba(255, 140, 177, 0.06);
+}
+
+h1.site-title {
+  font-size: 18px;
+  color: #fff;
+  letter-spacing: 0.4px;
+}
+
+h2 {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== 5. WELCOME OVERLAY & TYPING ========== */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255, 246, 250, 0.15), rgba(240, 240, 255, 0.05));
+  backdrop-filter: blur(8px);
+  z-index: 999;
+}
+
+.welcome-card {
+  width: min(820px, 92%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--soft-shadow);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.welcome-left {
+  flex: 1;
+}
+
+.welcome-right {
+  width: 220px;
+  text-align: center;
+}
+
+.typing {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(185, 120, 220, 0.12);
+}
+
+/* Typing cursor animation */
+.typing::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  margin-left: 6px;
+  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0.2));
+  border-radius: 2px;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.name-input {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+input[name="guestName"] {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  outline: none;
+}
+
+button.open-btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #111;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(185, 120, 220, 0.18);
+}
+
+/* ========== 6. HERO / BIRTHDAY SECTION ========== */
+.hero {
+  margin-top: 12vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 48px 20px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(6px);
+}
+
+.hero .title {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--pink);
+  text-transform: none;
+  letter-spacing: 1px;
+}
+
+#titel-birthday {
+  font-family: 'Amaze', cursive;
+}
+
+#birthdayb {
+  font-family: 'Amara', cursive;
+}
+
+.glow {
+  color: #fff;
+  text-shadow: 0 8px 36px rgba(255, 140, 177, 0.28), 0 0 14px rgba(185, 120, 220, 0.2);
+}
+
+/* ========== 7. FLOATING PARTICLES CANVAS ========== */
+#particles {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#top-left-pic {
+  position: fixed !important;
+  top: 10px !important;
+  left: 10px !important;
+  width: 90px;
+  height: 120px;
+  border-radius: 18px;
+  box-shadow: none;
+  z-index: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* ========== 8. GALLERY & CARDS ========== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin: 36px 0;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  border-radius: 16px;
+  padding: 14px;
+  backdrop-filter: blur(6px);
+  box-shadow: var(--soft-shadow);
+  transition: transform .4s cubic-bezier(.2, .9, .3, 1), box-shadow .3s;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  transition: transform .45s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(11, 22, 48, 0.28);
+}
+
+.card:hover img {
+  transform: scale(1.06);
+}
+
+.caption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ========== 9. LIGHTBOX FOR GALLERY ========== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 22, 48, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 1200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+
+.lightbox.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 12px;
+  box-shadow: 0 18px 60px rgba(11, 22, 48, 0.5);
+}
+
+.lightbox .meta {
+  color: #fff;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ========== 10. PERSONAL MESSAGE / LETTER ========== */
+.letter {
+  margin: 28px 0;
+  padding: 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  box-shadow: var(--soft-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .9s ease, transform .9s ease;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+
+.letter.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.letter p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.letter p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========== 11. MUSIC CONTROLS ========== */
+.music {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.music button {
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, var(--lav), #fff);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(11, 22, 48, 0.12);
+}
+
+/* Play/Pause button color (text) */
+#playPause {
+  color: #E61986 !important;
+}
+#playPause:active, #playPause:focus {
+  color: #E61986 !important;
+  outline: none;
+}
+
+/* Song picker dropdown next to play control */
+.song-picker {
+  display: none;
+  position: absolute;
+  top: 48px;
+  left: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: var(--soft-shadow);
+  gap: 8px;
+  z-index: 50;
+  flex-direction: column;
+}
+.song-picker.show { display: flex; }
+.song-picker .song-option {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--mid) !important;
+}
+.song-picker .song-option:hover { background: rgba(255,255,255,0.04); }
+/* selected state for chosen song option */
+.song-picker .song-option.selected {
+  color: #7D1400 !important;
+}
+
+/* ensure focus/active also reflect selection style when applicable */
+.song-picker .song-option:active,
+.song-picker .song-option:focus {
+  color: #7D1400 !important;
+  outline: none;
+}
+
+/* ========== 12. SURPRISE MODAL ========== */
+.surprise {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(11, 22, 48, 0.6), rgba(11, 22, 48, 0.9));
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+
+.surprise.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.surprise-card {
+  width: min(880px, 94%);
+  padding: 32px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fff, #fff);
+  text-align: center;
+}
+
+.final-msg {
+  font-size: 28px;
+  color: var(--mid);
+  line-height: 1.3;
+  transform: translateY(8px) scale(.98);
+  opacity: 0;
+  transition: all .7s cubic-bezier(.2, .9, .3, 1);
+}
+
+.final-msg.animate {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* ========== 13. FOOTER ========== */
+footer {
+  margin: 42px 0 18px;
+  text-align: center;
+  color: #697A85;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Ensure footer small labels keep intended color on all screens */
+#last2 {
+  color: #9C002C;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ========== 14. RESPONSIVE MEDIA QUERIES ========== */
+@media (max-width: 720px) {
+  /* Clean up and responsive improvements */
+  @media (max-width: 900px) {
+    .app { padding: 24px; }
+    header { flex-direction: row; align-items: center; }
+    header nav { flex-wrap: wrap; gap: 10px; }
+    .welcome-right { width: 180px; }
+    .nav-toggle { display: inline-flex; }
+    .nav-menu { display: none; width: 100%; flex-direction: column; gap: 10px; }
+    .nav-menu.show { display: flex; }
+    .nav-menu {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: var(--soft-shadow);
+    }
+    .hero .title { font-size: clamp(32px, 6vw, 42px); }
+    .gallery { gap: 14px; }
+  }
+
+  @media (max-width: 720px) {
+    .app { padding: 18px; }
+    header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    header nav { width: 100%; display: flex; gap: 10px; flex-wrap: wrap; }
+    .logo { align-items: center; }
+    .welcome-right { width: 160px; }
+    .hero { padding: 36px 14px; margin-top: 8vh; }
+    .hero .title { font-size: clamp(28px, 7.5vw, 36px); }
+    .card img { aspect-ratio: 4/3; }
+    .song-picker { position: static; width: 100%; left: auto; top: auto; }
+    .music { width: 100%; justify-content: flex-start; }
+    .music button, nav > button { width: auto; padding: 12px 14px; }
+    #top-left-pic { display: none; }
+    .surprise-card { width: min(560px, 94%); padding: 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .app { padding: 12px; }
+    header { align-items: stretch; }
+    header nav { flex-direction: column; align-items: stretch; }
+    .welcome-right { width: 140px; }
+    .welcome-text { font-size: 1rem; }
+    .typing { font-size: 18px; }
+    .hero { padding: 28px 10px; }
+    .hero .title { font-size: clamp(22px, 9vw, 30px); }
+    .letter p { font-size: clamp(14px, 3.6vw, 16px); }
+    .gallery { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .card img { aspect-ratio: 3/2; height: auto; }
+    .song-picker.show, .song-picker { position: static; }
+  }
+
+  /* Small accessibility / touch target improvements */
+  button, .song-option { min-height: 44px; }
+
+  /* Small persistent prompt to enable audio when autoplay is blocked */
+  .audio-prompt {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg,var(--accent),var(--accent-2));
+    color: #111;
+    padding: 10px 14px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(11,22,48,0.18);
+    z-index: 1300;
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+  .audio-prompt.show { display: inline-flex; }
+  .audio-prompt button { background: transparent; border: none; font-weight: 700; cursor: pointer; }
+
+#two{
+  color:#9C002C;
+}
+#last{
+  color:rgb(0, 217, 255);
+  font-size:14px;
+  text-alaign:center;
+  
+}
+#last2{
+  color: #9C002C;
+  font-size: 12px;
+  text-align: center;
+}
